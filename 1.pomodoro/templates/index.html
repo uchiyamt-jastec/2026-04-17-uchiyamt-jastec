@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="timer-card" aria-labelledby="timer-title">
+        <header class="timer-header">
+          <p class="eyebrow">Focus Session</p>
+          <h1 id="timer-title">Pomodoro Timer</h1>
+        </header>
+
+        <div class="timer-shell" role="img" aria-label="タイマー進捗リングのプレースホルダ">
+          <div class="timer-ring">
+            <div class="timer-inner">
+              <p class="phase-label">作業中</p>
+              <p class="time-value" aria-live="polite">25:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="タイマー操作">
+          <button type="button" class="btn btn-primary" id="start-button">開始</button>
+          <button type="button" class="btn btn-secondary" id="reset-button">リセット</button>
+        </div>
+      </section>
+
+      <section class="progress-card" aria-labelledby="progress-title">
+        <h2 id="progress-title">今日の進捗</h2>
+        <dl class="progress-list">
+          <div class="progress-item">
+            <dt>完了回数</dt>
+            <dd id="completed-count">0回</dd>
+          </div>
+          <div class="progress-item">
+            <dt>総集中時間</dt>
+            <dd id="focus-duration">0分</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  </body>
+</html>
